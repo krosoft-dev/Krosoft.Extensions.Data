@@ -33,7 +33,7 @@ public static class ServiceCollectionExtensions
     {
         Guard.IsNotNull(nameof(connectionString), connectionString);
 
-        services.AddScoped<DbContext, TDbContext>();
+        services.AddScoped<DbContext>(sp => sp.GetRequiredService<TDbContext>());
         services.AddDbContext<TDbContext>(options =>
                                               options.UseLoggerFactory(LoggerFactoryHelper.MyLoggerFactory)
                                                      .UseSqlServer(connectionString)

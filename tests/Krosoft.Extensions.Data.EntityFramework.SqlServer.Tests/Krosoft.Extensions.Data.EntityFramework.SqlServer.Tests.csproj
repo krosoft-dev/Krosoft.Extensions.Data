@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="Krosoft.Extensions.Testing" Version="2026.12.3.14581" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\Krosoft.Extensions.Data.EntityFramework.SqlServer\Krosoft.Extensions.Data.EntityFramework.SqlServer.csproj" />
+	</ItemGroup>
+</Project>

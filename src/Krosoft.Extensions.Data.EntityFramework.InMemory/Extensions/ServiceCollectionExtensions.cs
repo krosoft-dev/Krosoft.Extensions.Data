@@ -19,7 +19,7 @@ public static class ServiceCollectionExtensions
             databaseName = nameof(TDbContext);
         }
 
-        services.AddScoped<DbContext, TDbContext>();
+        services.AddScoped<DbContext>(sp => sp.GetRequiredService<TDbContext>());
         services.AddDbContext<TDbContext>(options => options.UseLoggerFactory(LoggerFactoryHelper.MyLoggerFactory)
                                                             .UseInMemoryDatabase(databaseName)
                                                             .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
