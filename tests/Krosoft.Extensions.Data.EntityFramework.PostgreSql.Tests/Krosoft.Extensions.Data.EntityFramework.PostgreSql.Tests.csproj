@@ -1,8 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-	<PropertyGroup>
-		<!-- net11.0 à rajouter avec Krosoft.Extensions.Data.EntityFramework.PostgreSql -->
-		<TargetFrameworks>net10.0</TargetFrameworks>
-	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="Krosoft.Extensions.Testing" Version="2026.12.3.14581" />
 	</ItemGroup>
