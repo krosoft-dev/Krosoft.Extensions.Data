@@ -26,6 +26,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/Krosoft.Extensions.Data.Abstractions.Tests/Krosoft.Extensions.Data.Abstractions.Tests.csproj" />
     <Project Path="tests/Krosoft.Extensions.Data.EntityFramework.InMemory.Tests/Krosoft.Extensions.Data.EntityFramework.InMemory.Tests.csproj" />
+    <Project Path="tests/Krosoft.Extensions.Data.EntityFramework.PostgreSql.Tests/Krosoft.Extensions.Data.EntityFramework.PostgreSql.Tests.csproj" />
     <Project Path="tests/Krosoft.Extensions.Data.EntityFramework.Tests/Krosoft.Extensions.Data.EntityFramework.Tests.csproj" />
     <Project Path="tests/Krosoft.Extensions.Data.Json.Tests/Krosoft.Extensions.Data.Json.Tests.csproj" />
     <Project Path="tests/Krosoft.Extensions.Samples.DotNet9.Api.Tests/Krosoft.Extensions.Samples.DotNet9.Api.Tests.csproj" />

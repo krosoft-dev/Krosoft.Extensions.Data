@@ -2,6 +2,7 @@
 using AutoMapper.QueryableExtensions;
 using Krosoft.Extensions.Core.Models;
 using Krosoft.Extensions.Data.Abstractions.Extensions;
+using Krosoft.Extensions.Data.EntityFramework.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Krosoft.Extensions.Data.EntityFramework.Extensions;
@@ -38,4 +39,11 @@ public static class QueryableExtensions
 
         return new PaginationResult<T>(items, totalCount, request.PageNumber, request.PageSize);
     }
+
+    /// <summary>
+    /// Tague la requête pour que le provider verrouille les lignes lues en ignorant celles déjà verrouillées
+    /// (<c>FOR UPDATE SKIP LOCKED</c>). Sans provider qui gère ce tag, la requête est exécutée sans verrou.
+    /// </summary>
+    public static IQueryable<T> ForUpdateSkipLocked<T>(this IQueryable<T> query) =>
+        query.TagWith(QueryTags.ForUpdateSkipLocked);
 }

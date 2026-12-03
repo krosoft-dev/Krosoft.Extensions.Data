@@ -1,6 +1,7 @@
 using Krosoft.Extensions.Core.Models.Exceptions;
 using Krosoft.Extensions.Core.Tools;
 using Krosoft.Extensions.Data.EntityFramework.Helpers;
+using Krosoft.Extensions.Data.EntityFramework.PostgreSql.Interceptors;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,6 +11,8 @@ namespace Krosoft.Extensions.Data.EntityFramework.PostgreSql.Extensions;
 
 public static class ServiceCollectionExtensions
 {
+    private static readonly ForUpdateSkipLockedInterceptor ForUpdateSkipLockedInterceptor = new();
+
     public static IServiceCollection AddDbContextPostgreSql<TDbContext>(this IServiceCollection services,
                                                                         IConfiguration configuration,
                                                                         string dbContextName,
@@ -41,7 +44,8 @@ public static class ServiceCollectionExtensions
         services.AddDbContext<TDbContext>(options =>
                                               options.UseLoggerFactory(LoggerFactoryHelper.MyLoggerFactory)
                                                      .UseNpgsql(connectionString, npgsqlOptionsAction)
-                                                     .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
+                                                     .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
+                                                     .AddInterceptors(ForUpdateSkipLockedInterceptor));
 
         return services;
     }
