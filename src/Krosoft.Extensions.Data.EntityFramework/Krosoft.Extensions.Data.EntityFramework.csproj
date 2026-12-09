@@ -4,20 +4,20 @@
 		<Description>Package pour faciliter l'accès aux données avec Entity Framework.</Description>
 	</PropertyGroup>
 	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.15" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.15" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.15" />
-		<PackageReference Include="Microsoft.Extensions.DependencyModel" Version="10.0.15" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.15" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Extensions.DependencyModel" Version="10.0.16" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.16" />
 	</ItemGroup>
 	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
-		<PackageReference Include="Microsoft.Extensions.DependencyModel" Version="11.0.0" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.DependencyModel" Version="11.0.1" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="AutoMapper" Version="14.0.0" />
