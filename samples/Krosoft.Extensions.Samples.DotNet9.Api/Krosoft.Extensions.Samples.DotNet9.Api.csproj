@@ -8,9 +8,9 @@
 		<DockerComposeProjectPath>..\docker-compose.dcproj</DockerComposeProjectPath>
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="Krosoft.Extensions.Cqrs.Behaviors" Version="2026.12.11.15027" />
-		<PackageReference Include="Krosoft.Extensions.Cqrs.Behaviors.Validations" Version="2026.12.11.15027" />
-		<PackageReference Include="Krosoft.Extensions.Mapping" Version="2026.12.10.14887" />
+		<PackageReference Include="Krosoft.Extensions.Cqrs.Behaviors" Version="2026.12.17.15177" />
+		<PackageReference Include="Krosoft.Extensions.Cqrs.Behaviors.Validations" Version="2026.12.17.15177" />
+		<PackageReference Include="Krosoft.Extensions.Mapping" Version="2026.12.17.15188" />
 		<PackageReference Include="Krosoft.Extensions.WebApi" Version="2026.12.11.15039" />
 		<PackageReference Include="Krosoft.Extensions.WebApi.Swagger.HealthChecks" Version="2026.12.11.15039" />
 		<PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.23.0" />
