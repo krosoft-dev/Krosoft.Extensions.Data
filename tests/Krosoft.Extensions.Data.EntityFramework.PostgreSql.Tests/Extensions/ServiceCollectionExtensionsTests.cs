@@ -2,6 +2,7 @@ using Krosoft.Extensions.Data.EntityFramework.PostgreSql.Extensions;
 using Krosoft.Extensions.Data.EntityFramework.PostgreSql.Tests.Core;
 using Krosoft.Extensions.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -25,5 +26,16 @@ public class ServiceCollectionExtensionsTests : BaseTest
         var tacheContext = scope.ServiceProvider.GetRequiredService<TacheContext>();
 
         Check.That(dbContext).IsSameReferenceAs(tacheContext);
+    }
+
+    [TestMethod]
+    public void AddDbContextPostgreSql_Options_UtilisentLeLoggerFactoryDeLApplication()
+    {
+        using var serviceProvider = CreateServiceCollection();
+        using var scope = serviceProvider.CreateScope();
+
+        var options = scope.ServiceProvider.GetRequiredService<DbContextOptions<TacheContext>>();
+
+        Check.That(options.GetExtension<CoreOptionsExtension>().LoggerFactory).IsNull();
     }
 }

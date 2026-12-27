@@ -1,6 +1,5 @@
 ﻿using Krosoft.Extensions.Core.Models.Exceptions;
 using Krosoft.Extensions.Core.Tools;
-using Krosoft.Extensions.Data.EntityFramework.Helpers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -34,8 +33,7 @@ public static class ServiceCollectionExtensions
 
         services.AddScoped<DbContext>(sp => sp.GetRequiredService<TDbContext>());
         services.AddDbContext<TDbContext>(options =>
-                                              options.UseLoggerFactory(LoggerFactoryHelper.MyLoggerFactory)
-                                                     .UseSqlite(connectionString)
+                                              options.UseSqlite(connectionString)
                                                      .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
 
         return services;

@@ -4,6 +4,7 @@ using Krosoft.Extensions.Data.EntityFramework.InMemory.Extensions;
 using Krosoft.Extensions.Data.EntityFramework.InMemory.Tests.Core;
 using Krosoft.Extensions.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -74,5 +75,16 @@ public class ServiceCollectionExtensionsTests : BaseTest
 
             Check.That(taches.Select(t => t.Libelle)).ContainsExactly("Relancer le client");
         }
+    }
+
+    [TestMethod]
+    public void AddDbContextInMemory_Options_UtilisentLeLoggerFactoryDeLApplication()
+    {
+        using var serviceProvider = CreateServiceCollection();
+        using var scope = serviceProvider.CreateScope();
+
+        var options = scope.ServiceProvider.GetRequiredService<DbContextOptions<TacheContext>>();
+
+        Check.That(options.GetExtension<CoreOptionsExtension>().LoggerFactory).IsNull();
     }
 }

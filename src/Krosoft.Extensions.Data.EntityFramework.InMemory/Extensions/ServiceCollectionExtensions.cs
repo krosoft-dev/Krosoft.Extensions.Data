@@ -1,5 +1,4 @@
-﻿using Krosoft.Extensions.Data.EntityFramework.Helpers;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Krosoft.Extensions.Data.EntityFramework.InMemory.Extensions;
@@ -20,8 +19,7 @@ public static class ServiceCollectionExtensions
         }
 
         services.AddScoped<DbContext>(sp => sp.GetRequiredService<TDbContext>());
-        services.AddDbContext<TDbContext>(options => options.UseLoggerFactory(LoggerFactoryHelper.MyLoggerFactory)
-                                                            .UseInMemoryDatabase(databaseName)
+        services.AddDbContext<TDbContext>(options => options.UseInMemoryDatabase(databaseName)
                                                             .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
         return services;
     }

@@ -1,6 +1,5 @@
 using Krosoft.Extensions.Core.Models.Exceptions;
 using Krosoft.Extensions.Core.Tools;
-using Krosoft.Extensions.Data.EntityFramework.Helpers;
 using Krosoft.Extensions.Data.EntityFramework.PostgreSql.Interceptors;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -42,8 +41,7 @@ public static class ServiceCollectionExtensions
         AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
         services.AddScoped<DbContext>(sp => sp.GetRequiredService<TDbContext>());
         services.AddDbContext<TDbContext>(options =>
-                                              options.UseLoggerFactory(LoggerFactoryHelper.MyLoggerFactory)
-                                                     .UseNpgsql(connectionString, npgsqlOptionsAction)
+                                              options.UseNpgsql(connectionString, npgsqlOptionsAction)
                                                      .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
                                                      .AddInterceptors(ForUpdateSkipLockedInterceptor));
 
