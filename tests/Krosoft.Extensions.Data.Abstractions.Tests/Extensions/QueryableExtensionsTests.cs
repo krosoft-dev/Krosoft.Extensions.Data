@@ -211,6 +211,39 @@ public class QueryableExtensionsTests
         Check.That(query.Select(x => x.Id)).ContainsExactly(2);
     }
 
+    [TestMethod]
+    public void FilterIn_CollectionVide_RetourneLaRequeteInchangee()
+    {
+        var data = GetQueryable();
+
+        var query = data.FilterIn(Array.Empty<int>(), ids => x => ids.Contains(x.Id));
+
+        Check.That(query).IsSameReferenceAs(data);
+    }
+
+    [TestMethod]
+    public void FilterIn_PlusieursValeurs_AppelleLePredicatUneFoisSansDoublon()
+    {
+        var appels = new List<List<int>>();
+
+        var query = GetQueryable().FilterIn(new[] { 2, 3, 2 }, ids =>
+        {
+            appels.Add(ids);
+            return x => ids.Contains(x.Id);
+        });
+
+        Check.That(query.Select(x => x.Id)).ContainsExactly(2, 3);
+        Check.That(appels).HasSize(1);
+        Check.That(appels[0]).ContainsExactly(2, 3);
+    }
+
+    [TestMethod]
+    public void FilterIn_CollectionNulle_LeveUneException()
+    {
+        Check.ThatCode(() => GetQueryable().FilterIn<SampleEntity, int>(null!, ids => x => ids.Contains(x.Id)))
+             .Throws<KrosoftTechnicalException>();
+    }
+
     private static Func<int, Expression<Func<SampleEntity, bool>>> GetFunc() => id => entity => entity.Id == id;
 
     private static IQueryable<SampleEntity> GetQueryable()

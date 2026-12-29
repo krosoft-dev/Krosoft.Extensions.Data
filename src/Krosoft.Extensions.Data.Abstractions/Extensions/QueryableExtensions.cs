@@ -69,6 +69,22 @@ public static class QueryableExtensions
                                           Func<string, Expression<Func<T, bool>>> getLambdaExpression)
         => string.IsNullOrWhiteSpace(item) ? query : query.Where(getLambdaExpression(item));
 
+    /// <summary>
+    /// Filtre sur une collection passée entière au prédicat, à la différence de Filter qui relie un prédicat par valeur
+    /// avec des OR ; la requête est inchangée si la collection est vide.
+    /// </summary>
+    public static IQueryable<T> FilterIn<T, TItem>(this IQueryable<T> query,
+                                                   IEnumerable<TItem> items,
+                                                   Func<List<TItem>, Expression<Func<T, bool>>> getLambdaExpression)
+    {
+        Guard.IsNotNull(nameof(items), items);
+        Guard.IsNotNull(nameof(getLambdaExpression), getLambdaExpression);
+
+        var uniqueItems = items.Distinct().ToList();
+
+        return uniqueItems.Count == 0 ? query : query.Where(getLambdaExpression(uniqueItems));
+    }
+
     public static IQueryable<T> Search<T>(this IQueryable<T> query,
                                           string? searchTerm,
                                           params Expression<Func<T, string?>>[] selectors)
