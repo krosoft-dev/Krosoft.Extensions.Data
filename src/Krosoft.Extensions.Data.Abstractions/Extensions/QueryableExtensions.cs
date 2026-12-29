@@ -61,6 +61,14 @@ public static class QueryableExtensions
         return query;
     }
 
+    /// <summary>
+    /// Filtre sur une chaîne ; la requête est inchangée si elle est nulle, vide ou blanche.
+    /// </summary>
+    public static IQueryable<T> Filter<T>(this IQueryable<T> query,
+                                          string? item,
+                                          Func<string, Expression<Func<T, bool>>> getLambdaExpression)
+        => string.IsNullOrWhiteSpace(item) ? query : query.Where(getLambdaExpression(item));
+
     public static IQueryable<T> Search<T>(this IQueryable<T> query,
                                           string? searchTerm,
                                           params Expression<Func<T, string?>>[] selectors)

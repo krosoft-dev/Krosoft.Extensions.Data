@@ -190,6 +190,27 @@ public class QueryableExtensionsTests
         Check.That(query.Select(x => x.Name)).ContainsExactly("Item1", "Item2");
     }
 
+    [TestMethod]
+    [DataRow(null)]
+    [DataRow("")]
+    [DataRow("  ")]
+    public void Filter_String_SansValeur_RetourneLaRequeteInchangee(string? name)
+    {
+        var data = GetQueryable();
+
+        var query = data.Filter(name, n => x => x.Name == n);
+
+        Check.That(query).IsSameReferenceAs(data);
+    }
+
+    [TestMethod]
+    public void Filter_String_AvecValeur_FiltreSurLaChaineEntiere()
+    {
+        var query = GetQueryable().Filter("Item2", name => x => x.Name == name);
+
+        Check.That(query.Select(x => x.Id)).ContainsExactly(2);
+    }
+
     private static Func<int, Expression<Func<SampleEntity, bool>>> GetFunc() => id => entity => entity.Id == id;
 
     private static IQueryable<SampleEntity> GetQueryable()
