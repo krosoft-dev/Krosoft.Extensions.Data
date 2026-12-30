@@ -1,6 +1,6 @@
 services:
   krosoft-extensions.postgres:
-    image: postgres:18.7-alpine3.25
+    image: postgres:19.0-alpine3.25
 
   krosoft-extensions.samples.dotnet9.api:
     image: ${DOCKER_REGISTRY-}krosoft-extensions.samples.dotnet9.api:${TAG_VERSION}
